@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анастасия Шерстнева – портфолио студента-программиста</title>
+  <meta name="description" content="Портфолио Анастасии Шерстневой, студентки группы БПИ 24-2: работы по вёрстке и JavaScript, таблица изученных технологий и форма обратной связи.">
+  <meta name="keywords" content="портфолио, студент, программист, вёрстка, JavaScript, HTML, CSS, Python">
+  <meta property="og:title" content="Анастасия Шерстнева – портфолио">
+  <meta property="og:description" content="Работы по вёрстке и JavaScript, изученные технологии и контакты.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.min.css">
+  <script defer src="js/script.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top">А. Шерстнева</a>
+    <nav aria-label="Основное меню">
+      <ul class="menu">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#works">Работы</a></li>
+        <li><a href="#skills">Технологии</a></li>
+        <li><a href="#contact">Связаться</a></li>
+      </ul>
+    </nav>
+    <button id="theme-btn" class="btn btn-ghost" type="button">Тёмная тема</button>
+  </header>
+
+  <main id="top">
+    <section id="about" class="section about">
+      <img class="avatar" src="assets/images/avatar.webp" alt="Фото Анастасии Шерстневой" width="160" height="160">
+      <div class="about-text">
+        <h1>Шерстнева Анастасия</h1>
+        <p class="lead">Студентка группы БПИ 24-2, учусь на программиста. Верстаю сайты и пишу на JavaScript и Python.</p>
+        <div class="lists">
+          <div>
+            <h2 class="h3">Увлечения</h2>
+            <ul>
+              <li>Бег</li>
+              <li>Фильмы на английском языке</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="h3">Любимый предмет</h2>
+            <ul>
+              <li>Python</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <h2>Мои работы</h2>
+      <p class="hint" id="hint">Наведи на карточку, чтобы увидеть описание. Клик по карточке откроет её крупно.</p>
+
+      <div class="tools">
+        <label class="field field-search">
+          <span>Поиск по названию</span>
+          <input id="search" type="search" placeholder="Например, галерея">
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="Фильтр по категории">
+          <button class="btn filter active" type="button" data-filter="all">Все</button>
+          <button class="btn filter" type="button" data-filter="Вёрстка">Вёрстка</button>
+          <button class="btn filter" type="button" data-filter="JavaScript">JavaScript</button>
+          <button class="btn filter" type="button" data-filter="Дизайн">Дизайн</button>
+          <button class="btn filter" type="button" data-filter="Python">Python</button>
+          <button class="btn filter" type="button" data-filter="Kotlin">Kotlin</button>
+          <button class="btn filter" type="button" data-filter="C#">C#</button>
+        </div>
+      </div>
+
+      <p class="counter">Работ на странице: <b id="work-count">9</b></p>
+
+      <div class="cards" id="cards">
+        <article class="card" data-category="JavaScript" data-title="Галерея техники" data-desc="Галерея с поиском, вкладками, избранным и тёмной темой. Опубликована на GitHub Pages.">
+          <img src="assets/images/work-gallery.webp" alt="Скриншот сайта «Галерея техники» со светлой темой" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>Галерея техники</h3>
+            <p class="tag">JavaScript</p>
+            <a class="link" href="https://cxmzt2s2w5-eng.github.io/smarttechno/">Открыть сайт</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Вёрстка" data-title="Карточка товара" data-desc="Карточка товара по макету: фото, название, цена и кнопка.">
+          <img src="assets/images/work-card.webp" alt="Макет карточки товара iPhone 18 с ценой и кнопкой" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>Карточка товара</h3>
+            <p class="tag">Вёрстка</p>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Дизайн" data-title="Тёмная тема галереи" data-desc="Та же галерея в тёмной цветовой схеме, сделанной на CSS-переменных.">
+          <img src="assets/images/work-dark.webp" alt="Скриншот галереи техники в тёмной теме" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>Тёмная тема галереи</h3>
+            <p class="tag">Дизайн</p>
+            <a class="link" href="https://smarttechno-vite.netlify.app/">Открыть сайт</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="JavaScript" data-title="Avatar-motion-web" data-desc="Захват движения в браузере в реальном времени: 3D-аватар на MediaPipe и Three.js.">
+          <img src="assets/images/cover-js.webp" alt="Обложка репозитория Avatar-motion-web с надписью JS" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>Avatar-motion-web</h3>
+            <p class="tag">JavaScript</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/Avatar-motion-web">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Python" data-title="fitness-diary" data-desc="Репозиторий на GitHub, язык Python.">
+          <img src="assets/images/cover-python.webp" alt="Обложка репозитория fitness-diary с надписью Python" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>fitness-diary</h3>
+            <p class="tag">Python</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/fitness-diary">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Python" data-title="alfa-insight" data-desc="Репозиторий на GitHub, язык Python.">
+          <img src="assets/images/cover-python.webp" alt="Обложка репозитория alfa-insight с надписью Python" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>alfa-insight</h3>
+            <p class="tag">Python</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/alfa-insight">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Kotlin" data-title="FINNI" data-desc="Репозиторий на GitHub, язык Kotlin.">
+          <img src="assets/images/cover-kotlin.webp" alt="Обложка репозитория FINNI с надписью Kotlin" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>FINNI</h3>
+            <p class="tag">Kotlin</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/FINNI">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="Kotlin" data-title="SberKidsPrikoly" data-desc="Репозиторий на GitHub, язык Kotlin.">
+          <img src="assets/images/cover-kotlin.webp" alt="Обложка репозитория SberKidsPrikoly с надписью Kotlin" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>SberKidsPrikoly</h3>
+            <p class="tag">Kotlin</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/SberKidsPrikoly">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+        <article class="card" data-category="C#" data-title="real-time-avatar-motion-capture" data-desc="Захват движения с веб-камеры для 3D-аватаров на MediaPipe и Unity.">
+          <img src="assets/images/cover-csharp.webp" alt="Обложка репозитория real-time-avatar-motion-capture с надписью C#" width="640" height="400" loading="lazy">
+          <div class="card-body">
+            <h3>real-time-avatar-motion-capture</h3>
+            <p class="tag">C#</p>
+            <a class="link" href="https://github.com/cxmzt2s2w5-eng/real-time-avatar-motion-capture">Репозиторий</a>
+            <button class="btn btn-danger btn-delete" type="button">Удалить</button>
+          </div>
+        </article>
+      </div>
+      <p id="empty" class="empty hidden">По вашему запросу работ не найдено.</p>
+
+      <form id="work-form" class="form box" novalidate>
+        <h3>Добавить работу</h3>
+        <div class="form-row">
+          <label class="field">
+            <span>Название</span>
+            <input id="work-title" type="text" placeholder="Название работы" required>
+          </label>
+          <label class="field">
+            <span>Категория</span>
+            <select id="work-category">
+              <option value="Вёрстка">Вёрстка</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Дизайн">Дизайн</option>
+              <option value="Python">Python</option>
+              <option value="Kotlin">Kotlin</option>
+              <option value="C#">C#</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Короткое описание</span>
+          <input id="work-desc" type="text" placeholder="Что это за работа">
+        </label>
+        <p id="work-msg" class="msg hidden" role="status"></p>
+        <button class="btn" type="submit">Добавить в портфолио</button>
+      </form>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Что я изучила</h2>
+      <p class="hint">Нажми на строку, чтобы выделить её. Кнопкой в колонке «Статус» можно менять состояние.</p>
+      <div class="table-wrap">
+        <table class="table" id="skills-table">
+          <caption>Технологии, которые я использовала в практических работах</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">№</th>
+              <th scope="col" rowspan="2">Раздел</th>
+              <th scope="col" colspan="2">О технологии</th>
+              <th scope="col" rowspan="2">Статус</th>
+              <th scope="col" rowspan="2">Действие</th>
+            </tr>
+            <tr>
+              <th scope="col">Технология</th>
+              <th scope="col">Что сделано</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <th scope="rowgroup" rowspan="4">Вёрстка</th>
+              <td>HTML</td>
+              <td>Семантическая разметка страниц</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>CSS</td>
+              <td>Стили, переменные, состояния кнопок</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Flexbox и Grid</td>
+              <td>Раскладка карточек и шапки</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Bootstrap</td>
+              <td>Сетка и адаптивность в практике 6</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <th scope="rowgroup" rowspan="3">Скрипты</th>
+              <td>DOM</td>
+              <td>Создание и удаление карточек</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>События</td>
+              <td>Клики, поиск, клавиатура</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Python</td>
+              <td>Любимый предмет, учу на парах</td>
+              <td><button class="btn btn-small btn-status status-off" type="button">Повторить</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <th scope="rowgroup" rowspan="3">Инструменты</th>
+              <td>Git и GitHub</td>
+              <td>Репозитории и публикация на Pages</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Vite</td>
+              <td>Сборка и минификация проекта</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Netlify</td>
+              <td>Авто-деплой после commit</td>
+              <td><button class="btn btn-small btn-status" type="button">Изучено</button></td>
+              <td><button class="btn btn-small btn-danger btn-row-delete" type="button">Убрать</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Связаться со мной</h2>
+      <form id="contact-form" class="form box" novalidate>
+        <div class="form-row">
+          <label class="field">
+            <span>Имя</span>
+            <input id="c-name" name="name" type="text" placeholder="Как вас зовут" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="c-email" name="email" type="email" placeholder="name@mail.ru" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Оценка сайта от 1 до 10</span>
+            <input id="c-rate" name="rate" type="number" min="1" max="10" placeholder="10">
+          </label>
+          <label class="field">
+            <span>Тема сообщения</span>
+            <select id="c-topic" name="topic">
+              <option value="Вопрос о работах">Вопрос о работах</option>
+              <option value="Предложение о сотрудничестве">Предложение о сотрудничестве</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="radios">
+          <legend>Как вам ответить</legend>
+          <label><input type="radio" name="answer" value="email" checked> По email</label>
+          <label><input type="radio" name="answer" value="github"> Через GitHub</label>
+        </fieldset>
+        <label class="field">
+          <span>Сообщение</span>
+          <textarea id="c-text" name="text" rows="4" placeholder="Напишите пару предложений" required></textarea>
+        </label>
+        <label class="check">
+          <input id="c-agree" name="agree" type="checkbox" required>
+          Согласен на обработку введённых данных
+        </label>
+        <p id="c-msg" class="msg hidden" role="status"></p>
+        <button id="c-send" class="btn" type="submit" disabled>Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Анастасия Шерстнева, группа БПИ 24-2</p>
+    <ul class="footer-links">
+      <li><a href="mailto:sherstnevaaa@mail.ru">sherstnevaaa@mail.ru</a></li>
+      <li><a href="https://github.com/cxmzt2s2w5-eng">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="btn btn-small" type="button">Закрыть</button>
+      <img id="modal-img" src="assets/images/new-work.webp" alt="Крупное изображение работы">
+      <h3 id="modal-title">Название</h3>
+      <p id="modal-tag" class="tag"></p>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+</body>
+</html>
